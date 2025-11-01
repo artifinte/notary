@@ -1,0 +1,382 @@
+/* Reset & base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #fefefe;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ====================
+   HEADER WRAPPER (фон для меню + hero)
+==================== */
+.header-wrapper {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('../images/phila.png') center/cover no-repeat;
+  color: white;
+}
+
+/* ====================
+   NAVIGATION BAR
+==================== */
+.navbar {
+  background: transparent; /* убрали фон */
+  padding: 0;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px; /* фиксированная высота шапки */
+}
+
+.nav-menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-menu a {
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: #f1c40f;
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ====================
+   HERO SECTION
+==================== */
+.hero {
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  max-width: 220px;
+  height: auto;
+  display: inline-block;
+}
+
+.hero-title {
+  font-size: 2.6rem;
+  font-weight: 600;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  margin: 20px 0;
+}
+
+.hero-btn {
+  display: inline-block;
+  margin-top: 20px;
+  background-color: white;
+  color: #004A91;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: #e6e6e6;
+  color: #00366c;
+}
+
+/* ====================
+   SECTIONS
+==================== */
+.section {
+  padding: 80px 20px;
+}
+
+.section-alt {
+  background-color: #f3f6f9;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ====================
+   ABOUT SECTION
+==================== */
+.about-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-text {
+  flex: 2 1 500px;
+}
+
+.about-photo {
+  flex: 1 1 300px;
+  max-width: 400px;
+  text-align: center;
+}
+
+.about-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.about-text p {
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+}
+
+.highlight-block {
+  background-color: #f3f6fa;
+  border-left: 4px solid #004A91;
+  padding: 15px 20px;
+  margin: 25px 0;
+  font-weight: bold;
+  color: #004A91;
+}
+
+.about-text em {
+  color: #004A91;
+  font-style: italic;
+}
+
+/* ====================
+   SERVICE LIST
+==================== */
+.service-list {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.service-list li {
+  padding: 10px 0;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+/* ====================
+   CTA SECTION
+==================== */
+.cta {
+  background-color: #004A91;
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 20px;
+  background-color: white;
+  color: #004A91;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #e6e6e6;
+  color: #00366c;
+}
+
+/* ====================
+   CONTACT FORM
+==================== */
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-form button {
+  padding: 12px;
+  background-color: #004A91;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #00366c;
+}
+
+/* ====================
+   FOOTER
+==================== */
+.footer {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.footer p {
+  margin-bottom: 30px;
+}
+
+.social-links {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-links svg {
+  transition: transform 0.2s ease-in-out;
+}
+
+.social-links svg:hover {
+  transform: scale(1.2);
+}
+
+/* ====================
+   RESPONSIVE
+==================== */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .section h2 {
+    font-size: 1.6rem;
+  }
+
+  .about-row {
+    flex-direction: column;
+  }
+
+  .about-text, .about-photo {
+    max-width: 100%;
+  }
+}
+
+/* Бургер */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: white;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* Анимация при открытии */
+.burger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.burger.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Мобильное меню */
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 70px; /* высота шапки */
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.9);
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    display: none; /* скрыто */
+  }
+
+  .nav-menu.show {
+    display: flex; /* показываем при клике */
+  }
+
+  .nav-menu a {
+    color: white;
+    font-size: 1.2rem;
+  }
+}
