@@ -46,3 +46,19 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   });
+
+  const revealElements = document.querySelectorAll('.reveal');
+
+  function revealOnScroll() {
+    revealElements.forEach(el => {
+      const rect = el.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight - 80;
+      if (rect < windowHeight) {
+        el.classList.add('visible');
+      }
+    });
+  }
+  
+  document.addEventListener('scroll', revealOnScroll);
+  revealOnScroll(); // вызвать сразу при загрузке
+  

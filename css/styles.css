@@ -2,7 +2,7 @@
 :root{
   --brand:#233142;
   --text:#222;
-  --bg:#fefefe;
+  --bg:#f3f5f7;
   --muted:#f3f6f9;
   --muted-2:#f3f6fa;
   --border:#d7dde5;
@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none;}
   color:#fff;
   background:
     linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-    url('../images/ban.jpg') center/cover no-repeat;
+    url('../images/baner.jpg') center/cover no-repeat;
 }
 .navbar{background:transparent;padding:0;}
 .navbar .container{width:100%!important;max-width:none!important;margin:0!important;padding:0 24px!important;}
@@ -32,16 +32,30 @@ a{color:inherit;text-decoration:none;}
 .nav-menu a{color:#fff;font-weight:500;transition:color .3s;}
 .nav-menu a:hover{color:#333;}
 
-.hero{text-align:center;padding:120px 20px;}
+.hero{text-align:center;padding:70px 20px;}
 .logo-container{text-align:center;margin-bottom:30px;}
 .logo{max-width:220px;height:auto;display:inline-block;}
 .hero-title{font-size:2.6rem;font-weight:600;}
 .hero-subtitle{font-size:1.3rem;margin:20px 0;}
-.hero-btn,.cta-btn{
-  display:inline-block;margin-top:20px;padding:12px 28px;border-radius:5px;
-  background:#fff;color:var(--brand);font-weight:600;transition:.3s;
+.hero-btn,
+.cta-btn {
+  display:inline-block;
+  padding:12px 32px;
+  border-radius:6px;
+  background:transparent;             /* полностью прозрачная */
+  border:1.5px solid rgba(255,255,255,0.85); /* тонкая белая рамка */
+  color:#fff;
+  font-weight:600;
+  transition:0.35s;
 }
-.hero-btn:hover,.cta-btn:hover{background:#e6e6e6;color:#333;}
+
+.hero-btn:hover,
+.cta-btn:hover {
+  background:rgba(255,255,255,0.18); /* лёгкое подсвечивание */
+  border-color:#fff;
+  transform:translateY(-2px);
+}
+
 
 /* ==================== About ==================== */
 #about .about-wrapper{
@@ -131,12 +145,13 @@ a{color:inherit;text-decoration:none;}
 
 /* раскрывающееся меню */
 @media (max-width:768px){
+  .hero {padding: 50px 16px;}
   .burger{display:flex;}
   .nav-container{flex-direction:column;gap:6px;justify-content:flex-end;}
   .social-top{position:static;display:flex;justify-content:center;margin:10px 0 6px;}
   .nav-menu{
     position:absolute;top:70px;left:0;width:100%;
-    background:rgba(0,0,0,.9);flex-direction:column;align-items:center;gap:20px;
+    background:rgba(0,0,0,.82);flex-direction:column;align-items:center;gap:20px;
     padding:20px 0;display:none;
   }
   .nav-menu.show{display:flex;}
@@ -191,6 +206,19 @@ a{color:inherit;text-decoration:none;}
   #about .about-text,
   #about .about-image { width: 100%; }
 }
+
+/* ======= Smooth Fade-Up On Scroll ======= */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 
 
 
