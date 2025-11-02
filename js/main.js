@@ -12,16 +12,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   
     // Accordion toggle
-    document.querySelectorAll(".accordion-header").forEach((header) => {
+    document.querySelectorAll(".accordion-header").forEach(header => {
       header.addEventListener("click", () => {
+        const item = header.parentElement;
         const content = header.nextElementSibling;
-        const allContents = document.querySelectorAll(".accordion-content");
-        allContents.forEach((el) => {
-          if (el !== content) el.classList.remove("open");
+    
+        document.querySelectorAll(".accordion-item").forEach(i => {
+          if (i !== item) {
+            i.classList.remove("open");
+            i.querySelector(".accordion-content").classList.remove("open");
+          }
         });
+    
+        item.classList.toggle("open");
         content.classList.toggle("open");
       });
-    });
+    });    
+    
   
     // Scroll to top button logic
     const scrollBtn = document.getElementById("scrollTopBtn");

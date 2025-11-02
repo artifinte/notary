@@ -1,382 +1,196 @@
-/* Reset & base styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ==================== Base ==================== */
+:root{
+  --brand:#233142;
+  --text:#222;
+  --bg:#fefefe;
+  --muted:#f3f6f9;
+  --muted-2:#f3f6fa;
+  --border:#d7dde5;
 }
 
-body {
-  font-family: 'Montserrat', sans-serif;
-  line-height: 1.6;
-  color: #222;
-  background-color: #fefefe;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;line-height:1.6;color:var(--text);background:var(--bg);}
+a{color:inherit;text-decoration:none;}
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+.container{width:90%;max-width:1100px;margin:0 auto;}
+.section{padding:20px;}
+.section-alt{background:var(--muted);}
+.section h2,.center-title{text-align:center;margin-bottom:40px;font-size:2rem}
 
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
+/* ==================== Header/Hero ==================== */
+.header-wrapper{
+  color:#fff;
+  background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url('../images/ban.jpg') center/cover no-repeat;
 }
+.navbar{background:transparent;padding:0;}
+.navbar .container{width:100%!important;max-width:none!important;margin:0!important;padding:0 24px!important;}
+.nav-container{display:flex;align-items:center;justify-content:flex-end;height:70px;padding: 0 24px;padding-left: 120px;}
+.nav-logo{display:none!important;} /* пустой логотип убираем */
+.nav-menu{display:flex;gap:24px;list-style:none;}
+.nav-menu a{color:#fff;font-weight:500;transition:color .3s;}
+.nav-menu a:hover{color:#333;}
 
-/* ====================
-   HEADER WRAPPER (фон для меню + hero)
-==================== */
-.header-wrapper {
-  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-              url('../images/phila.png') center/cover no-repeat;
-  color: white;
+.hero{text-align:center;padding:120px 20px;}
+.logo-container{text-align:center;margin-bottom:30px;}
+.logo{max-width:220px;height:auto;display:inline-block;}
+.hero-title{font-size:2.6rem;font-weight:600;}
+.hero-subtitle{font-size:1.3rem;margin:20px 0;}
+.hero-btn,.cta-btn{
+  display:inline-block;margin-top:20px;padding:12px 28px;border-radius:5px;
+  background:#fff;color:var(--brand);font-weight:600;transition:.3s;
 }
+.hero-btn:hover,.cta-btn:hover{background:#e6e6e6;color:#333;}
 
-/* ====================
-   NAVIGATION BAR
-==================== */
-.navbar {
-  background: transparent; /* убрали фон */
-  padding: 0;
+/* ==================== About ==================== */
+#about .about-wrapper{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,46%);
+  column-gap:50px;align-items:flex-start;
 }
-
-.nav-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 70px; /* фиксированная высота шапки */
+#about .about-text{min-width:0;}
+#about .about-text p{margin-bottom:18px;font-size:1.05rem;}
+.highlight-block{
+  background:var(--muted-2);border-left:4px solid var(--brand);
+  padding:15px 20px;margin:25px 0;font-weight:700;color:var(--brand);
 }
+#about .about-text em{color:var(--brand);font-style:italic;}
+#about .about-image{display:flex;justify-content:center;align-items:center;}
+#about .about-image .frame{width:100%;max-width:600px;height:auto;overflow:visible;border-radius:12px;}
+#about .about-image img{width:100%;height:auto;object-fit:contain;display:block;}
 
-.nav-menu {
-  display: flex;
-  gap: 24px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/* ==================== Services / Lists ==================== */
+.service-list{list-style:none;max-width:600px;margin:0 auto;}
+.service-list li{padding:10px 0;font-size:1.1rem;border-bottom:1px solid #ddd;}
+.service-heading{margin:22px 0 8px;font-weight:600;font-size:1.1rem;}
+.service-heading span{font-weight:400;font-style:italic;color:#555;}
+
+/* ==================== Tax (2-колонки) ==================== */
+.tax-wrapper{display:flex;align-items:flex-start;gap:50px;}
+.tax-text{flex:1;}
+.tax-image{flex:1;display:flex;justify-content:center;}
+.tax-image img{width:100%;max-width:500px;border-radius:10px;object-fit:cover;}
+#tax p{margin:14px 0;max-width:750px;}
+
+/* ==================== CTA ==================== */
+.cta{background:var(--brand);color:#fff;padding:60px 20px;text-align:center;}
+.cta h2{font-size:2rem;margin-bottom:10px;}
+
+/* ==================== Contact ==================== */
+.contact-form{max-width:600px;margin:0 auto;display:flex;flex-direction:column;}
+.contact-form input,.contact-form textarea{
+  padding:12px;margin-bottom:15px;border:1px solid #ccc;border-radius:5px;font-size:1rem;
 }
-
-.nav-menu a {
-  color: white;
-  font-weight: 500;
-  transition: color 0.3s ease;
+.contact-form textarea{min-height:120px;resize:vertical;}
+.contact-form button{
+  padding:12px;background:var(--brand);color:#fff;border:none;border-radius:5px;
+  font-weight:600;cursor:pointer;transition:background .3s;
 }
+.contact-form button:hover{background:#333;}
 
-.nav-menu a:hover {
-  color: #f1c40f;
+/* ==================== Footer ==================== */
+.footer{background:var(--brand);color:#fff;text-align:center;padding:20px 0;}
+.footer p{margin-bottom:30px;}
+.social-links{margin-top:15px;display:flex;justify-content:center;gap:20px;}
+.social-links svg{transition:transform .2s;}
+.social-links svg:hover{transform:scale(1.2);}
+
+/* ==================== Social on top ==================== */
+.social-top{
+  position:absolute;top:14px;left:20px;display:flex;gap:14px;z-index:30;
 }
+.social-top img,.social-top svg{width:22px;height:22px;display:block;transition:opacity .2s;}
+.social-top a:hover img,.social-top a:hover svg{opacity:.75;}
 
-@media (max-width: 768px) {
-  .nav-menu {
-    flex-direction: column;
-    gap: 10px;
+/* ==================== FAQ / Accordion ==================== */
+.accordion{max-width:800px;margin:40px auto;}
+.accordion-item{border-radius:8px;margin-bottom:14px;background:#fff;border:1px solid var(--border);overflow:hidden;}
+.accordion-header{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 20px;background:var(--muted);border:none;cursor:pointer;
+  font-size:1.05rem;font-weight:600;color:var(--brand);transition:background .3s;
+  position:relative;padding-right:28px;
+}
+.accordion-header:hover{background:#e8edf3;}
+.accordion-header::after{content:"＋";font-size:1.2rem;position:absolute;right:10px;top:50%;transform:translateY(-50%);transition:.3s;}
+.accordion-item.open .accordion-header::after{content:"−";}
+.accordion-content{display:none;padding:16px 20px;border-top:1px solid var(--border);background:#fff;font-size:1rem;color:#333;}
+.accordion-content.open{display:block;}
+.accordion-content p{margin:10px 0;line-height:1.6;}
+.accordion-content ul{list-style:disc;list-style-position:outside;padding-left:1.25rem;margin:8px 0 0;}
+.accordion-content li{margin:6px 0;}
+.translation-columns ul{padding-left:1.25rem;column-gap:32px;}
+@media (min-width:900px){.translation-columns ul{columns:2}.translation-columns li{break-inside:avoid}}
+
+/* ==================== Burger / Mobile menu ==================== */
+.burger{display:none;flex-direction:column;justify-content:space-between;width:28px;height:20px;background:none;border:none;cursor:pointer;}
+.burger span{display:block;height:3px;width:100%;background:#fff;border-radius:2px;transition:.3s;}
+.burger.active span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+.burger.active span:nth-child(2){opacity:0;}
+.burger.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+/* раскрывающееся меню */
+@media (max-width:768px){
+  .burger{display:flex;}
+  .nav-container{flex-direction:column;gap:6px;justify-content:flex-end;}
+  .social-top{position:static;display:flex;justify-content:center;margin:10px 0 6px;}
+  .nav-menu{
+    position:absolute;top:70px;left:0;width:100%;
+    background:rgba(0,0,0,.9);flex-direction:column;align-items:center;gap:20px;
+    padding:20px 0;display:none;
   }
+  .nav-menu.show{display:flex;}
+  .nav-menu a{color:#fff;font-size:1.2rem;}
 }
 
-/* ====================
-   HERO SECTION
-==================== */
-.hero {
-  text-align: center;
-  padding: 120px 20px;
+/* ==================== Scroll-to-top ==================== */
+#scrollTopBtn{
+  position:fixed;right:22px;bottom:22px;width:48px;height:48px;border:none;border-radius:50%;
+  background:#333;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);transition:background .25s,transform .25s;z-index:9999;
+}
+#scrollTopBtn:hover{background:var(--brand);transform:translateY(-3px);}
+#scrollTopBtn svg{width:22px;height:22px;}
+@media (max-width:480px){#scrollTopBtn{width:42px;height:42px;right:16px;bottom:16px;}}
+
+/* ==================== Responsive tweaks ==================== */
+@media (max-width:768px){
+  .hero-title{font-size:2rem;}
+  .hero-subtitle{font-size:1.1rem;}
+  .section h2{font-size:1.6rem;}
+  #about .about-wrapper{display:block;}
+  #about .about-image .frame{max-width:100%;}
+  .tax-wrapper{flex-direction:column;}
+  .tax-image{justify-content:center;}
+  .tax-image img{max-width:100%;}
+  .accordion,.accordion-header,.accordion-content{margin-left:0;margin-right:0;text-align:left;}
+  .section{padding:35px 16px;} /* плотнее на мобильных */
 }
 
-.logo-container {
-  text-align: center;
-  margin-bottom: 30px;
-}
+/* === About: фикс мобильного «съезда» === */
 
-.logo {
-  max-width: 220px;
-  height: auto;
-  display: inline-block;
-}
+/* на всякий случай глушим любые float'ы и задаём нормальные размеры */
+#about .about-text,
+#about .about-image { float: none !important; clear: both; }
 
-.hero-title {
-  font-size: 2.6rem;
-  font-weight: 600;
-}
+#about .about-wrapper { overflow: hidden; } /* чтобы текст не обтекал случайные float'ы */
+#about .about-text { min-width: 0; word-break: normal; hyphens: auto; }
 
-.hero-subtitle {
-  font-size: 1.3rem;
-  margin: 20px 0;
-}
+/* фото — строго блочным элементом без кропа */
+#about .about-image { display: flex; justify-content: center; align-items: center; }
+#about .about-image .frame { width: 100%; max-width: 600px; height: auto; overflow: visible; }
+#about .about-image img { display: block; width: 100%; height: auto; object-fit: contain; }
 
-.hero-btn {
-  display: inline-block;
-  margin-top: 20px;
-  background-color: white;
-  color: #004A91;
-  padding: 12px 28px;
-  border-radius: 5px;
-  font-weight: 600;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-.hero-btn:hover {
-  background-color: #e6e6e6;
-  color: #00366c;
-}
-
-/* ====================
-   SECTIONS
-==================== */
-.section {
-  padding: 80px 20px;
-}
-
-.section-alt {
-  background-color: #f3f6f9;
-}
-
-.section h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-/* ====================
-   ABOUT SECTION
-==================== */
-.about-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
-  align-items: center;
-}
-
-.about-text {
-  flex: 2 1 500px;
-}
-
-.about-photo {
-  flex: 1 1 300px;
-  max-width: 400px;
-  text-align: center;
-}
-
-.about-photo img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
-
-.about-text p {
-  margin-bottom: 18px;
-  font-size: 1.05rem;
-}
-
-.highlight-block {
-  background-color: #f3f6fa;
-  border-left: 4px solid #004A91;
-  padding: 15px 20px;
-  margin: 25px 0;
-  font-weight: bold;
-  color: #004A91;
-}
-
-.about-text em {
-  color: #004A91;
-  font-style: italic;
-}
-
-/* ====================
-   SERVICE LIST
-==================== */
-.service-list {
-  list-style: none;
-  padding: 0;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.service-list li {
-  padding: 10px 0;
-  font-size: 1.1rem;
-  border-bottom: 1px solid #ddd;
-}
-
-/* ====================
-   CTA SECTION
-==================== */
-.cta {
-  background-color: #004A91;
-  color: white;
-  padding: 60px 20px;
-  text-align: center;
-}
-
-.cta h2 {
-  font-size: 2rem;
-  margin-bottom: 10px;
-}
-
-.cta-btn {
-  display: inline-block;
-  margin-top: 20px;
-  background-color: white;
-  color: #004A91;
-  padding: 12px 28px;
-  border-radius: 5px;
-  font-weight: 600;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-.cta-btn:hover {
-  background-color: #e6e6e6;
-  color: #00366c;
-}
-
-/* ====================
-   CONTACT FORM
-==================== */
-.contact-form {
-  max-width: 600px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.contact-form input,
-.contact-form textarea {
-  padding: 12px;
-  margin-bottom: 15px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 1rem;
-}
-
-.contact-form textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.contact-form button {
-  padding: 12px;
-  background-color: #004A91;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.contact-form button:hover {
-  background-color: #00366c;
-}
-
-/* ====================
-   FOOTER
-==================== */
-.footer {
-  background: #111;
-  color: #fff;
-  text-align: center;
-  padding: 20px 0;
-}
-
-.footer p {
-  margin-bottom: 30px;
-}
-
-.social-links {
-  margin-top: 15px;
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-}
-
-.social-links svg {
-  transition: transform 0.2s ease-in-out;
-}
-
-.social-links svg:hover {
-  transform: scale(1.2);
-}
-
-/* ====================
-   RESPONSIVE
-==================== */
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1.1rem;
-  }
-
-  .section h2 {
-    font-size: 1.6rem;
-  }
-
-  .about-row {
-    flex-direction: column;
-  }
-
-  .about-text, .about-photo {
-    max-width: 100%;
-  }
-}
-
-/* Бургер */
-.burger {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 28px;
-  height: 20px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.burger span {
-  display: block;
-  height: 3px;
-  width: 100%;
-  background: white;
-  border-radius: 2px;
-  transition: 0.3s;
-}
-
-/* Анимация при открытии */
-.burger.active span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-.burger.active span:nth-child(2) {
-  opacity: 0;
-}
-.burger.active span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-/* Мобильное меню */
-@media (max-width: 768px) {
-  .burger {
-    display: flex;
-  }
-
-  .nav-menu {
-    position: absolute;
-    top: 70px; /* высота шапки */
-    left: 0;
-    width: 100%;
-    background: rgba(0,0,0,0.9);
-    flex-direction: column;
-    align-items: center;
+/* мобильная раскладка — стопкой, без грида */
+@media (max-width: 768px){
+  #about .about-wrapper{
+    display: flex !important;
+    flex-direction: column !important;
     gap: 20px;
-    padding: 20px 0;
-    display: none; /* скрыто */
   }
-
-  .nav-menu.show {
-    display: flex; /* показываем при клике */
-  }
-
-  .nav-menu a {
-    color: white;
-    font-size: 1.2rem;
-  }
+  #about .about-text,
+  #about .about-image { width: 100%; }
 }
+
+
+
