@@ -40,6 +40,7 @@ a{color:inherit;text-decoration:none;}
 .hero-btn,
 .cta-btn {
   display:inline-block;
+  margin-top: 32px;
   padding:12px 32px;
   border-radius:6px;
   background:transparent;             /* полностью прозрачная */
@@ -218,6 +219,50 @@ a{color:inherit;text-decoration:none;}
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Списки внутри блока */
+.list{
+  list-style: disc;
+  list-style-position: outside;   /* оставляем красивое выравнивание */
+  padding-left: 1.25rem;          /* отступ под маркер */
+  margin: 0;                      /* убираем UA margin */
+}
+.list li{ margin: 6px 0; }
+
+.phone-btn {
+  display: block;
+  width: max-content;
+  margin: 12px auto 0;
+  padding: 12px 28px;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  border: 2px solid rgba(255,255,255,0.75);
+  transition: 0.3s ease;
+}
+
+.phone-btn:hover {
+  background: rgba(255,255,255,0.25);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Полное отключение иконки трубки */
+.phone-btn::before,
+.phone-btn::after,
+.hero-btn::before,
+.hero-btn::after {
+  content: none !important;
+  background: none !important;
+  mask: none !important;
+  -webkit-mask: none !important;
+}
+
+
+
+
+
 
 
 
