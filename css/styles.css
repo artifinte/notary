@@ -14,8 +14,7 @@ a{color:inherit;text-decoration:none;}
 
 .container{width:90%;max-width:1100px;margin:0 auto;}
 .section{padding:20px;}
-.section-alt{background:var(--muted);}
-.section h2,.center-title{text-align:center;margin-bottom:40px;font-size:2rem}
+.section h2,.center-title{margin-bottom:40px;font-size:2rem;text-align:center}
 
 /* ==================== Header/Hero ==================== */
 .header-wrapper{
@@ -24,10 +23,15 @@ a{color:inherit;text-decoration:none;}
     linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
     url('../images/baner.jpg') center/cover no-repeat;
 }
+
 .navbar{background:transparent;padding:0;}
 .navbar .container{width:100%!important;max-width:none!important;margin:0!important;padding:0 24px!important;}
-.nav-container{display:flex;align-items:center;justify-content:flex-end;height:70px;padding: 0 24px;padding-left: 120px;}
-.nav-logo{display:none!important;} /* пустой логотип убираем */
+
+.nav-container{
+  display:flex;align-items:center;justify-content:flex-end;
+  height:70px;padding:0 24px;padding-left:120px; /* для соц-иконок слева */
+}
+.nav-logo{display:none!important;}
 .nav-menu{display:flex;gap:24px;list-style:none;}
 .nav-menu a{color:#fff;font-weight:500;transition:color .3s;}
 .nav-menu a:hover{color:#333;}
@@ -37,38 +41,27 @@ a{color:inherit;text-decoration:none;}
 .logo{max-width:220px;height:auto;display:inline-block;}
 .hero-title{font-size:2.6rem;font-weight:600;}
 .hero-subtitle{font-size:1.3rem;margin:20px 0;}
-.hero-btn,
-.cta-btn {
-  display:inline-block;
-  margin-top: 32px;
-  padding:12px 32px;
-  border-radius:6px;
-  background:transparent;             /* полностью прозрачная */
-  border:1.5px solid rgba(255,255,255,0.85); /* тонкая белая рамка */
-  color:#fff;
-  font-weight:600;
-  transition:0.35s;
-}
 
-.hero-btn:hover,
-.cta-btn:hover {
-  background:rgba(255,255,255,0.18); /* лёгкое подсвечивание */
-  border-color:#fff;
-  transform:translateY(-2px);
+/* единый стиль для «прозрачных» кнопок в шапке */
+.hero-btn, .cta-btn, .phone-btn, .secure-upload{
+  display:block;width:max-content;margin:32px auto 0;
+  padding:12px 32px;border-radius:6px;
+  background:transparent;border:1.5px solid rgba(255,255,255,.85);
+  color:#fff;font-weight:600;transition:.35s;
 }
-
+.hero-btn:hover, .cta-btn:hover, .phone-btn:hover, .secure-upload:hover{
+  background:rgba(255,255,255,.18);border-color:#fff;transform:translateY(-2px);
+}
+/* без псевдо-иконок */
+.hero-btn::before,.hero-btn::after,
+.phone-btn::before,.phone-btn::after,
+.secure-upload::before,.secure-upload::after{content:none!important}
 
 /* ==================== About ==================== */
-#about .about-wrapper{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,46%);
-  column-gap:50px;align-items:flex-start;
-}
+#about .about-wrapper{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,46%);column-gap:50px;align-items:flex-start;}
 #about .about-text{min-width:0;}
 #about .about-text p{margin-bottom:18px;font-size:1.05rem;}
-.highlight-block{
-  background:var(--muted-2);border-left:4px solid var(--brand);
-  padding:15px 20px;margin:25px 0;font-weight:700;color:var(--brand);
-}
+.highlight-block{background:var(--muted-2);border-left:4px solid var(--brand);padding:15px 20px;margin:25px 0;font-weight:700;color:var(--brand);}
 #about .about-text em{color:var(--brand);font-style:italic;}
 #about .about-image{display:flex;justify-content:center;align-items:center;}
 #about .about-image .frame{width:100%;max-width:600px;height:auto;overflow:visible;border-radius:12px;}
@@ -93,14 +86,9 @@ a{color:inherit;text-decoration:none;}
 
 /* ==================== Contact ==================== */
 .contact-form{max-width:600px;margin:0 auto;display:flex;flex-direction:column;}
-.contact-form input,.contact-form textarea{
-  padding:12px;margin-bottom:15px;border:1px solid #ccc;border-radius:5px;font-size:1rem;
-}
+.contact-form input,.contact-form textarea{padding:12px;margin-bottom:15px;border:1px solid #ccc;border-radius:5px;font-size:1rem;}
 .contact-form textarea{min-height:120px;resize:vertical;}
-.contact-form button{
-  padding:12px;background:var(--brand);color:#fff;border:none;border-radius:5px;
-  font-weight:600;cursor:pointer;transition:background .3s;
-}
+.contact-form button{padding:12px;background:var(--brand);color:#fff;border:none;border-radius:5px;font-weight:600;cursor:pointer;transition:background .3s;}
 .contact-form button:hover{background:#333;}
 
 /* ==================== Footer ==================== */
@@ -111,9 +99,7 @@ a{color:inherit;text-decoration:none;}
 .social-links svg:hover{transform:scale(1.2);}
 
 /* ==================== Social on top ==================== */
-.social-top{
-  position:absolute;top:14px;left:20px;display:flex;gap:14px;z-index:30;
-}
+.social-top{position:absolute;top:14px;left:20px;display:flex;gap:14px;z-index:30;}
 .social-top img,.social-top svg{width:22px;height:22px;display:block;transition:opacity .2s;}
 .social-top a:hover img,.social-top a:hover svg{opacity:.75;}
 
@@ -144,12 +130,35 @@ a{color:inherit;text-decoration:none;}
 .burger.active span:nth-child(2){opacity:0;}
 .burger.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
 
-/* раскрывающееся меню */
+/* ==================== Scroll-to-top ==================== */
+#scrollTopBtn{
+  position:fixed;left:22px;right:auto;bottom:22px;width:48px;height:48px;border:none;border-radius:50%;
+  background:#333;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);transition:background .25s,transform .25s;z-index:9999;
+}
+#scrollTopBtn:hover{background:var(--brand);transform:translateY(-3px);}
+#scrollTopBtn svg{width:22px;height:22px;}
+@media (max-width:480px){#scrollTopBtn{width:42px;height:42px;left:16px;right:auto;bottom:16px;}}
+
+/* ==================== Reveal ==================== */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ==================== Lists helper ==================== */
+.list{list-style:disc;list-style-position:outside;padding-left:1.25rem;margin:0;}
+.list li{margin:6px 0;}
+
+/* ==================== Responsive tweaks ==================== */
 @media (max-width:768px){
-  .hero {padding: 50px 16px;}
+  .hero{padding:50px 16px;}
+  .hero-title{font-size:2rem;}
+  .hero-subtitle{font-size:1.1rem;}
+  .section h2{font-size:1.6rem;}
+
   .burger{display:flex;}
-  .nav-container{flex-direction:column;gap:6px;justify-content:flex-end;}
+  .nav-container{flex-direction:column;gap:6px;justify-content:flex-end;padding-left:24px;} /* убрали большой отступ */
   .social-top{position:static;display:flex;justify-content:center;margin:10px 0 6px;}
+
   .nav-menu{
     position:absolute;top:70px;left:0;width:100%;
     background:rgba(0,0,0,.82);flex-direction:column;align-items:center;gap:20px;
@@ -157,107 +166,39 @@ a{color:inherit;text-decoration:none;}
   }
   .nav-menu.show{display:flex;}
   .nav-menu a{color:#fff;font-size:1.2rem;}
-}
 
-/* ==================== Scroll-to-top ==================== */
-#scrollTopBtn{
-  position:fixed;right:22px;bottom:22px;width:48px;height:48px;border:none;border-radius:50%;
-  background:#333;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 4px 10px rgba(0,0,0,.25);transition:background .25s,transform .25s;z-index:9999;
-}
-#scrollTopBtn:hover{background:var(--brand);transform:translateY(-3px);}
-#scrollTopBtn svg{width:22px;height:22px;}
-@media (max-width:480px){#scrollTopBtn{width:42px;height:42px;right:16px;bottom:16px;}}
-
-/* ==================== Responsive tweaks ==================== */
-@media (max-width:768px){
-  .hero-title{font-size:2rem;}
-  .hero-subtitle{font-size:1.1rem;}
-  .section h2{font-size:1.6rem;}
-  #about .about-wrapper{display:block;}
+  #about .about-wrapper{display:flex!important;flex-direction:column!important;gap:20px;}
   #about .about-image .frame{max-width:100%;}
   .tax-wrapper{flex-direction:column;}
   .tax-image{justify-content:center;}
   .tax-image img{max-width:100%;}
-  .accordion,.accordion-header,.accordion-content{margin-left:0;margin-right:0;text-align:left;}
-  .section{padding:35px 16px;} /* плотнее на мобильных */
+  .accordion,.accordion-header,.accordion-content{text-align:left;margin-left:0;margin-right:0;}
+  .section{padding:35px 16px;}
 }
 
-/* === About: фикс мобильного «съезда» === */
+/* ==================== Tawk (chat) – поднять и не перекрывать scrollTop ==================== */
+#tawkchat-container,
+.tawk-bubble-container,
+.tawk-bubble,
+.tawk-min-container,
+.tawk-button-container,
+.tawk-button{
+  bottom:22px !important;
+  right:22px !important;
+}
+.tawk-bubble-container{transform:translateY(0) !important;}
+.tawk-bubble,.tawk-button{border-radius:14px !important;backdrop-filter:blur(6px) !important;}
 
-/* на всякий случай глушим любые float'ы и задаём нормальные размеры */
-#about .about-text,
-#about .about-image { float: none !important; clear: both; }
-
-#about .about-wrapper { overflow: hidden; } /* чтобы текст не обтекал случайные float'ы */
-#about .about-text { min-width: 0; word-break: normal; hyphens: auto; }
-
-/* фото — строго блочным элементом без кропа */
-#about .about-image { display: flex; justify-content: center; align-items: center; }
-#about .about-image .frame { width: 100%; max-width: 600px; height: auto; overflow: visible; }
-#about .about-image img { display: block; width: 100%; height: auto; object-fit: contain; }
-
-/* мобильная раскладка — стопкой, без грида */
-@media (max-width: 768px){
-  #about .about-wrapper{
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 20px;
+@supports (padding: max(0px)){
+  #scrollTopBtn{
+    left: calc(16px + env(safe-area-inset-left));
+    bottom: calc(16px + env(safe-area-inset-bottom));
   }
-  #about .about-text,
-  #about .about-image { width: 100%; }
 }
 
-/* ======= Smooth Fade-Up On Scroll ======= */
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
 
-/* Списки внутри блока */
-.list{
-  list-style: disc;
-  list-style-position: outside;   /* оставляем красивое выравнивание */
-  padding-left: 1.25rem;          /* отступ под маркер */
-  margin: 0;                      /* убираем UA margin */
-}
-.list li{ margin: 6px 0; }
 
-.phone-btn {
-  display: block;
-  width: max-content;
-  margin: 12px auto 0;
-  padding: 12px 28px;
-  border-radius: 6px;
-  background: transparent;
-  color: #fff;
-  font-weight: 600;
-  border: 2px solid rgba(255,255,255,0.75);
-  transition: 0.3s ease;
-}
-
-.phone-btn:hover {
-  background: rgba(255,255,255,0.25);
-  border-color: #fff;
-  color: #fff;
-}
-
-/* Полное отключение иконки трубки */
-.phone-btn::before,
-.phone-btn::after,
-.hero-btn::before,
-.hero-btn::after {
-  content: none !important;
-  background: none !important;
-  mask: none !important;
-  -webkit-mask: none !important;
-}
 
 
 
